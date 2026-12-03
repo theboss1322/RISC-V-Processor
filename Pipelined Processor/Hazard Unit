@@ -1,0 +1,43 @@
+module hazard_unit (
+  input logic [4:0] Rs1D,
+  input logic [4:0] Rs2D,
+  input logic [4:0] RdE,
+  input logic [4:0] Rs1E,
+  input logic [4:0] Rs2E,
+  input logic [1:0] PCSrcE,
+  input logic [2:0] ResultSrcE,
+  input logic [4:0] RdM,
+  input logic RegWriteM,
+  input logic [4:0] RdW,
+  input logic RegWriteW,
+  
+  output logic stallF,
+  output logic stallD,
+  output logic flushD,
+  output logic flushE,
+  output logic [1:0] forwardAE,
+  output logic [1:0] forwardBE );
+  
+  always_comb begin
+    
+    if (RegWriteM & (RdM != 0) & (RdM == Rs1E)) begin
+      forwardAE = 2'b10;
+    end else if (RegWriteM & (RdM != 0) & (RdM == Rs2E)) begin
+      forwardBE = 2'b10;
+    end else if (RegWriteW & (RdW != 0) & (RdW == Rs1E)) begin
+      forwardAE = 2'b01;
+    end else if (RegWriteW & (RdW != 0) & (RdW == Rs2E)) begin
+      forwardBE = 2'b01;
+    end else begin
+      forwardAE = 2'b00;
+      forwardBE = 2'b00;
+    end
+    
+    stallF = ((ResultSrcE == 3'b001) && (RdE != '0) && ((RdE == Rs1D) || (RdE == Rs2D)));
+    stallD = stallF;
+    flushD = (PCSrcE != '0);
+    flushE = (PCSrcE != '0) || stallF;
+    end else 
+    
+  end
+endmodule
