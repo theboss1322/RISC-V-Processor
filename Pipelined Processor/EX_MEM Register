@@ -1,0 +1,64 @@
+module ex_mem_reg(
+  
+  //input datapath signals
+  
+  input logic [31:0] ALUResultE,
+  input logic [31:0] WriteDataE,
+  input logic [31:0] PCPlus4E,
+  input logic [4:0] RdE,
+  input logic [31:0] ImmExtE,
+  input logic [31:0] PCTargetE,
+  
+  //input control signals
+  
+  input logic clk,
+  input logic reset,
+  input logic MemWriteE,
+  input logic [2:0] ResultSrcE,
+  input logic RegWriteE,
+  input logic [2:0] funct3E,
+  
+  //output datapath signals
+  
+  output logic [31:0] ALUResultM,
+  output logic [31:0] PCPlus4M,
+  output logic [4:0] RdM,
+  output logic [31:0] WriteDataM,
+  output logic [31:0] ImmExtM,
+  output logic [31:0] PCTargetM,
+  
+  //output control signals
+  
+  output logic MemWriteM,
+  output logic [2:0] ResultSrcM,
+  output logic RegWriteM,
+  output logic [2:0] funct3M );
+
+  
+  
+  always_ff @(posedge clk, posedge reset) begin
+    if (reset) begin
+      ALUResultM <= '0;
+      MemWriteM <= 0;
+      ResultSrcM <= '0;
+      RegWriteM <= 0;
+      funct3M <= '0;
+      PCPlus4M <= '0;
+      RdM <= '0;
+      WriteDataM <= '0;
+      ImmExtM <= '0;
+      PCTargetM <= '0;
+    end else begin
+      ALUResultM <= ALUResultE;
+      MemWriteM <= MemWriteE;
+      ResultSrcM <= ResultSrcE;
+      RegWriteM <= RegWriteE;
+      funct3M <= funct3E;
+      PCPlus4M <= PCPlus4E;
+      RdM <= RdE;
+      WriteDataM <= WriteDataE;
+      ImmExtM <= ImmExtE;
+      PCTargetM <= PCTargetE;
+    end
+  end
+endmodule
