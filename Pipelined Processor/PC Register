@@ -1,0 +1,16 @@
+module pc_reg(
+  input logic [31:0] PCNext,
+  input logic clk,
+  input logic reset,
+  input logic stallF,
+  
+  output logic [31:0] PCF );
+  
+  always_ff @(posedge clk, posedge reset) begin
+    if (reset) begin
+      PCF <= '0;
+    end else if (~stallF) begin
+      PCF <= PCNext;
+    end
+  end
+endmodule
