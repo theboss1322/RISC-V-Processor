@@ -1,0 +1,17 @@
+module fetch_mux(
+  input logic [31:0] PCPlus4F,
+  input logic [31:0] PCTargetE,
+  input logic [31:0] ALUResultE,
+  input logic [1:0] PCSrcE,
+  
+  output logic [31:0] PCNext );
+  
+  always_comb begin
+    case (PCSrcE)
+      2'b00 : PCNext = PCPlus4F;
+      2'b01 : PCNext = PCTargetE;
+      2'b10 : PCNext = ALUResultE;
+      default : PCNext = PCPlus4;
+    endcase
+  end
+endmodule
